@@ -11,7 +11,16 @@ import pandas as pd
 DATA_FOLDER = "data"
 OUT_FOLDER = "out"
 SOURCES = ["web", "app", "mkt"]          # order inside each week
-WEEKS = [1, 2, 3, 4, 5, 6]
+
+
+# Find the week numbers from the file names, e.g. web_w01.csv -> 1
+WEEKS = []
+for name in os.listdir(DATA_FOLDER):
+    if "_w" in name and name.endswith(".csv"):
+        week = int(name[5:7])        # the two digits after "_w"
+        if week not in WEEKS:
+            WEEKS.append(week)
+WEEKS.sort()
 
 # The exact header each source must send
 EXPECTED_HEADERS = {
@@ -244,3 +253,113 @@ for query in sql_text.split(";"):
         print(query.strip().splitlines()[0])      # the query's title
         for result in conn.execute(query).fetchall():
             print(result)
+
+# ---------- Part 6: the numbers for results.json ----------
+results = {}
+
+# 6a. row counts
+reasons = ["HEADER_MISMATCH", "MISSING_KEY", "TEST_ORDER", "BAD_DATE", "BAD_MONEY", "BAD_QTY", "DUPLICATE"]
+results["rows"] = {"received": int(recon["received"].sum()), "kept": len(clean), "rejected": len(rejected)}
+results["rejected_by_reason"] = {}
+for reason in reasons:
+    results["rejected_by_reason"][reason] = int((rejected["reason"] == reason).sum())
+# print(results)     # TEST - delete this line later 
+
+# 6b. totals and rates per source
+results["by_source"] = {}
+for source in SOURCES:
+    rows = clean[clean["source"] == source]
+    net = float(rows["net_inr"].sum())
+    gross = float(rows["gross_inr"].sum())
+    discount = float(rows["discount_inr"].sum())
+    orders = int(rows["order_id"].nunique())
+    active_weeks = int(rows["week"].nunique())
+    results["by_source"][source] = {
+        "received": int(recon[recon["source"] == source]["received"].sum()),
+        "kept": len(rows),
+        "net_revenue_inr": round(net),
+        "orders": orders,
+        "discount_rate_pct": round(100 * discount / gross, 1),
+        "net_per_order_inr": round(net / orders),
+        "active_weeks": active_weeks,
+        "net_per_active_week_inr": round(net / active_weeks),
+    }
+# print(results["by_source"])     # TEST - delete this line later           
+
+# 6c. app_resend: app week 3 duplicates whose key was kept in app week 2
+resend = rejected[(rejected["source"] == "app") & (rejected["week"] == 3)
+                  & (rejected["reason"] == "DUPLICATE") & (rejected["first_kept_week"] == 2)]
+results["app_resend"] = {"rows": len(resend), "net_inr": round(float(resend["net_inr"].sum()))}
+
+# 6d. alias_whatif: run again reading promo_inr as disc_inr
+print()
+print("What-if run (promo_inr read as disc_inr)")
+whatif_kept, whatif_rejected, whatif_recon = run_pipeline(accept_promo=True)
+whatif = pd.DataFrame(whatif_kept)
+main_mkt = clean[clean["source"] == "mkt"]
+whatif_mkt = whatif[whatif["source"] == "mkt"]
+results["alias_whatif"] = {
+    "mkt_extra_kept_rows": len(whatif_mkt) - len(main_mkt),
+    "mkt_extra_net_inr": round(float(whatif_mkt["net_inr"].sum()) - float(main_mkt["net_inr"].sum())),
+}
+# print(results["app_resend"], results["alias_whatif"])     # TEST - delete this line later
+
+# 6e. join_check: does joining to products multiply rows?
+active_products = products[products["active"] == "1"]
+joined_active = clean.merge(active_products, on="sku", how="inner")
+joined_all = clean.merge(products, on="sku", how="inner")
+results["join_check"] = {
+    "kept_rows": len(clean),
+    "joined_active_only": len(joined_active),
+    "joined_all_product_rows": len(joined_all),
+}
+
+# 6f. net by category (active products only)
+categories = ["Accessories", "Audio", "Home appliances", "Kitchen appliances",
+              "Laptops", "Mobiles", "Televisions", "Wearables"]
+results["net_by_category_inr"] = {}
+for category in categories:
+    net = joined_active[joined_active["category"] == category]["net_inr"].sum()
+    results["net_by_category_inr"][category] = round(float(net))
+# print(results["join_check"], results["net_by_category_inr"])     # TEST - delete this line later
+
+# 6g. the three claims (judged only on kept rows)
+app = results["by_source"]["app"]
+web = results["by_source"]["web"]
+mkt = results["by_source"]["mkt"]
+
+# Marketing: "app is biggest" = highest net per active week
+if app["net_per_active_week_inr"] > web["net_per_active_week_inr"] and app["net_per_active_week_inr"] > mkt["net_per_active_week_inr"]:
+    marketing = "confirmed"
+else:
+    marketing = "rejected"
+
+# Merchandising: "app orders are worth the most" = highest net per order
+if app["net_per_order_inr"] > web["net_per_order_inr"] and app["net_per_order_inr"] > mkt["net_per_order_inr"]:
+    merchandising = "confirmed"
+else:
+    merchandising = "rejected"
+
+# Finance: "marketplace revenue fell after week 3" needs kept rows before AND after week 3
+early = main_mkt[main_mkt["week"] <= 3]
+late = main_mkt[main_mkt["week"] >= 4]
+if len(early) == 0 or len(late) == 0:
+    finance = "cannot_tell"
+elif late["net_inr"].sum() / late["week"].nunique() < early["net_inr"].sum() / early["week"].nunique():
+    finance = "confirmed"
+else:
+    finance = "rejected"
+
+results["claims"] = {"marketing": marketing, "merchandising": merchandising, "finance": finance}
+
+# 6h. AI audit counts: update these by hand after ai/note_audit.md is done
+CLAIMS_CHECKED = 8
+CLAIMS_FAILED = 0
+results["ai_audit"] = {"claims_checked": CLAIMS_CHECKED, "claims_failed": CLAIMS_FAILED}
+
+# 6i. save results.json
+with open("results.json", "w", encoding="utf-8") as f:
+    json.dump(results, f, indent=2)
+print()
+print("Wrote results.json")
+print(json.dumps(results, indent=2))
