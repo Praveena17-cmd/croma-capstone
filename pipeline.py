@@ -229,3 +229,18 @@ report = rejected.groupby(["source", "week", "reason"]).size().reset_index(name=
 report.to_csv(os.path.join(OUT_FOLDER, "rejection_report.csv"), index=False)
 recon.to_csv(os.path.join(OUT_FOLDER, "reconciliation.csv"), index=False)
 print("Wrote out/clean_sales.csv, out/rejection_report.csv, out/reconciliation.csv")
+
+# ---------- Part 5: run queries.sql in sqlite3 ----------
+products = pd.read_csv(os.path.join(DATA_FOLDER, "products.csv"), dtype=str, keep_default_na=False)
+conn = sqlite3.connect(":memory:")
+clean.to_sql("sales", conn, index=False)
+products.to_sql("products", conn, index=False)
+
+with open("queries.sql", encoding="utf-8") as f:
+    sql_text = f.read()
+for query in sql_text.split(";"):
+    if query.strip() != "":
+        print()
+        print(query.strip().splitlines()[0])      # the query's title
+        for result in conn.execute(query).fetchall():
+            print(result)
