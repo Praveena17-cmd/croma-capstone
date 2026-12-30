@@ -218,3 +218,14 @@ clean = pd.DataFrame(kept_rows)
 rejected = pd.DataFrame(rejected_rows)
 recon = pd.DataFrame(recon_rows)
 print("kept:", len(clean), " rejected:", len(rejected))
+# ---------- Part 4: check the counts and write the out/ files ----------
+for r in recon_rows:
+    if r["received"] != r["kept"] + r["rejected"]:
+        raise Exception("Counts do not balance for " + r["source"] + " week " + str(r["week"]))
+print("Reconciliation OK: received = kept + rejected for every file")
+os.makedirs(OUT_FOLDER, exist_ok=True)
+clean.to_csv(os.path.join(OUT_FOLDER, "clean_sales.csv"), index=False)
+report = rejected.groupby(["source", "week", "reason"]).size().reset_index(name="rows")
+report.to_csv(os.path.join(OUT_FOLDER, "rejection_report.csv"), index=False)
+recon.to_csv(os.path.join(OUT_FOLDER, "reconciliation.csv"), index=False)
+print("Wrote out/clean_sales.csv, out/rejection_report.csv, out/reconciliation.csv")
