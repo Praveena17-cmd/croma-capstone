@@ -354,7 +354,7 @@ results["claims"] = {"marketing": marketing, "merchandising": merchandising, "fi
 
 # 6h. AI audit counts: update these by hand after ai/note_audit.md is done
 CLAIMS_CHECKED = 8
-CLAIMS_FAILED = 0
+CLAIMS_FAILED = 6
 results["ai_audit"] = {"claims_checked": CLAIMS_CHECKED, "claims_failed": CLAIMS_FAILED}
 
 # 6i. save results.json

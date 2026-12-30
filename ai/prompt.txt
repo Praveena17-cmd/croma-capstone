@@ -1,0 +1,9 @@
+CONTEXT: Croma sells electronics in India through web, app and marketplace (mkt). Six weeks of sales feeds were cleaned. Rows received: 174175 rows, kept: 138066 rows, rejected: 36109 rows. Net revenue: web INR 934135705, app INR 971464975, mkt INR 524052699. Net per order: web INR 26591, app INR 19623, mkt INR 37156. Net per active week: web INR 186827141, app INR 161910829, mkt INR 174684233. Active weeks: web 5 weeks, app 6 weeks, mkt 3 weeks. Discount rate: web 4.9 percent, app 11.9 percent, mkt 7.9 percent. The web file for week 4 was empty. The mkt files for weeks 4 to 6 had a changed header and were rejected.
+
+ROLE: You are a data analyst writing for Meera Iyer, Head of Omnichannel Finance.
+
+ACTION: Write a short sales note that compares the three channels using only the numbers above.
+
+FORMAT: Exactly 8 numbered claims, one sentence each, then one line starting 'Recommendation:'. Every number must carry its unit (INR, rows, orders, weeks or percent). Under 200 words.
+
+TONE: Neutral and factual. Do not use causal words such as because, drove, caused, due to, so or led to. Do not use any number that is not given above. If the numbers cannot show something, say so.
