@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Marketing | App is the biggest channel | Rejected | Net per active week: web INR 186,827,141, app INR 161,910,829, marketplace INR 174,684,233 |
 | Merchandising | App orders are worth the most | Rejected | Net per order: web INR 26,591, app INR 19,623, marketplace INR 37,156 |
-| Finance | Marketplace revenue fell after week 3 | Cannot tell | Marketplace rows kept: 19,823 rows in weeks 1 to 3, and 0 rows in weeks 4 to 6 |
+| Finance | Marketplace revenue fell after week 3 | Cannot tell | Marketplace rows kept: 19,823 rows in weeks 1 to 3, and 0 rows in weeks 4 to 6, because the header changed and all 22,134 rows were rejected |
 
 ## Why the sources rank differently
 
@@ -22,4 +22,4 @@
 - **Empty web week 4:** I will ask the web team to export this file again. Until then, it is recorded as 0 rows and is not counted as an active week. Rejected: copying the week 3 revenue (INR 193,541,088), because it would not represent actual week 4 sales.
 - **Blank cities:** I labelled these as Unknown and kept the sales, because a sale is still valid when its city is missing. Rejected: deleting them, because we would lose 651 rows and INR 12,304,187 of revenue.
 - **Week numbers:** I take the week number from the file name. Rejected: a fixed list of weeks 1 to 6, because the code would miss a new week 7 file.
-- **Dashboard:** I will use 4 sheets: row counts, reject reasons, channels and weekly net. Rejected: a product category sheet. Laptops lead with INR 659,439,222, but Meera has to choose a channel, not a product category.
+- **Dashboard:** I will use 4 sheets: row counts, reject reasons, channels and weekly net. Rejected: a product category sheet. Laptops lead with INR 659,439,222, but Meera has to choose a channel, not a product category. For the main KPI, I chose net per active week. Rejected: total net (app INR 971,464,975), because the app has 6 active weeks and web has only 5.

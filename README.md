@@ -17,6 +17,8 @@ pip install -r requirements.txt
 python pipeline.py; python draft_note.py
 ```
 
+Run this in PowerShell, from the main project folder.
+
 ## What you get
 
 - `out/`: clean_sales.csv, rejection_report.csv and reconciliation.csv

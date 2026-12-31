@@ -39,11 +39,6 @@ DATE_FORMATS = {
 # One common set of column names, used after the header check passes
 COMMON_COLUMNS = ["order_id", "order_date", "sku", "qty",
                   "unit_price", "discount", "city", "pay_mode"]
-# for week in WEEKS:
-#     for source in SOURCES:
-#         file_name = source + "_w" + str(week).zfill(2) + ".csv"   # e.g. web_w01.csv
-#         df = pd.read_csv(os.path.join(DATA_FOLDER, file_name), dtype=str, keep_default_na=False)
-#         print(file_name, len(df))
 # ---------- Part 2: small helper functions ----------
 
 # Read the first line of a file exactly as written
@@ -62,9 +57,6 @@ def clean_sku(text):
         sku = "S" + sku[1:].zfill(4)
     return sku
 
-# TEST - delete these two lines later
-# print(clean_sku(" s42 "))
-# print(read_header("data/mkt_w04.csv"))
 # True if the date fits the source's own format (and is a real date)
 def is_good_date(text, source):
     try:
@@ -73,10 +65,6 @@ def is_good_date(text, source):
     except ValueError:
         return False
 
-# TEST - delete these lines later
-# print(is_good_date("05/10/2026", "app"))
-# print(is_good_date("31/02/2026", "app"))
-# print(is_good_date("2026-10-05", "app"))
 # Remove INR, the rupee sign, commas and spaces from a money text
 def clean_money(text):
     return text.replace("INR", "").replace("₹", "").replace(",", "").strip()
@@ -94,22 +82,11 @@ def is_good_money(price_text, discount_text):
     price = float(price_text)
     return price > 0 and price < 500000
 
-# TEST - delete these lines later
-# print(clean_money("₹28,630"))
-# print(is_good_money("28630", "0"))
-# print(is_good_money("free", "0"))
-# print(is_good_money("0", "0"))
 # True if the quantity is a whole number of 1 or more
 def is_good_qty(text):
     text = text.strip()
     return text.isdigit() and int(text) >= 1
 
-# TEST - delete these lines later
-# print(is_good_qty("2"))
-# print(is_good_qty("two"))
-# print(is_good_qty("-1"))
-# print(is_good_qty("0"))
-# print(is_good_qty(""))
 # Read city_map.csv into a dictionary: written_as -> city
 city_df = pd.read_csv(os.path.join(DATA_FOLDER, "city_map.csv"), dtype=str, keep_default_na=False)
 CITY_MAP = {}
@@ -125,12 +102,8 @@ def clean_city(text):
         return CITY_MAP[text]
     return text.title()     # not in the map: keep it, tidied
 
-# TEST - delete these lines later
-# print(clean_city(" Bombay "))
-# print(clean_city(""))
-# print(clean_city("NCR Delhi"))
 # ---------- Part 3: the main cleaning loop ----------
-# accept_promo = True is only for a what-if test later
+# accept_promo = True is only for the what-if test later
 def run_pipeline(accept_promo):
     kept_rows = []        # every kept row
     rejected_rows = []    # every rejected row with its reason
@@ -263,7 +236,6 @@ results["rows"] = {"received": int(recon["received"].sum()), "kept": len(clean),
 results["rejected_by_reason"] = {}
 for reason in reasons:
     results["rejected_by_reason"][reason] = int((rejected["reason"] == reason).sum())
-# print(results)     # TEST - delete this line later 
 
 # 6b. totals and rates per source
 results["by_source"] = {}
@@ -283,8 +255,7 @@ for source in SOURCES:
         "net_per_order_inr": round(net / orders),
         "active_weeks": active_weeks,
         "net_per_active_week_inr": round(net / active_weeks),
-    }
-# print(results["by_source"])     # TEST - delete this line later           
+    }      
 
 # 6c. app_resend: app week 3 duplicates whose key was kept in app week 2
 resend = rejected[(rejected["source"] == "app") & (rejected["week"] == 3)
@@ -302,7 +273,6 @@ results["alias_whatif"] = {
     "mkt_extra_kept_rows": len(whatif_mkt) - len(main_mkt),
     "mkt_extra_net_inr": round(float(whatif_mkt["net_inr"].sum()) - float(main_mkt["net_inr"].sum())),
 }
-# print(results["app_resend"], results["alias_whatif"])     # TEST - delete this line later
 
 # 6e. join_check: does joining to products multiply rows?
 active_products = products[products["active"] == "1"]
@@ -321,7 +291,6 @@ results["net_by_category_inr"] = {}
 for category in categories:
     net = joined_active[joined_active["category"] == category]["net_inr"].sum()
     results["net_by_category_inr"][category] = round(float(net))
-# print(results["join_check"], results["net_by_category_inr"])     # TEST - delete this line later
 
 # 6g. the three claims (judged only on kept rows)
 app = results["by_source"]["app"]

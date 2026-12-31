@@ -24,7 +24,7 @@ I rejected Marketing's claim that the app is the biggest channel. The app earns 
 
 ## Biggest risk
 
-Marketplace could be the biggest channel, not web, because we used only 3 of its 6 weeks. If we accept the renamed column, marketplace earns about INR 18.45 crore per active week, only INR 0.23 crore behind web. In the first week, I would load the corrected files and check this number again. If it is more than web's INR 18.68 crore, we should change the decision.
+Marketplace could be the biggest channel, not web, because we used only 3 of its 6 weeks. If we accept the renamed column, marketplace earns about INR 18.45 crore per active week, only INR 0.23 crore behind web. In the first week, I would check this number with the corrected files. If it beats web's INR 18.68 crore, change the decision. If no files come, keep web first but do not call it final.
 
 ## Answers
 
