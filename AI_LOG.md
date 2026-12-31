@@ -5,7 +5,7 @@
 
 ## Chat logs
 
-I used a coding agent. The full session is in ai_logs/logs.md, and the summary is in ai_logs/prompts.md.
+I used a coding agent. I completed the main project by 31 December, 12:52, and my session up to then is in ai_logs/logs.md, with a summary in ai_logs/prompts.md. After that, I only made small final edits: I removed old test lines and improved some wording, with Claude's help. The code logic and results did not change.
 
 ## One catch
 
