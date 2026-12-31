@@ -9,6 +9,6 @@ I used a coding agent. The full session is in ai_logs/logs.md, and the summary i
 
 ## One catch
 
-- What the AI got wrong: The AI note said the app earned INR 9.7 crore, but the real figure was INR 97.15 crore, about 10 times more.
-- How I found it: I compared the note with results.json.
-- What I changed: I marked claim 2 as FAIL in ai/note_audit.md, and my memo uses the verified figure, INR 97.15 crore.
+- What the AI got wrong: Claude left out one of my sentences from DASHBOARD.md ("They should send only the new orders each week.") and did not tell me.
+- How I found it: I asked Claude if it had changed my answer, and it then listed every change.
+- What I changed: I put my sentence back in Sheet 2 of DASHBOARD.md.

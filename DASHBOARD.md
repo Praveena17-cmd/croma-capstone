@@ -29,7 +29,7 @@ All figures cover weeks 1 to 6. 1 crore = 10,000,000 INR.
   - Rejected rows by reason = rows given that reason (rows)
   - Share of rejected = 100 x rows with the reason / all rejected rows (%)
 - **Values shown:** HEADER_MISMATCH 22,134 rows (61.3%), DUPLICATE 12,264 rows (34.0%), BAD_DATE 707 rows (2.0%), TEST_ORDER 320 rows (0.9%), MISSING_KEY 311 rows (0.9%), BAD_MONEY 223 rows (0.6%), BAD_QTY 150 rows (0.4%).
-- **Why Meera needs it:** Meera should ask the marketplace team to use the same column names every week. In weeks 4, 5 and 6, they changed disc_inr to promo_inr. Because of this, all three files were rejected and we could not use 22,134 rows. They should send these files again with the correct name, and tell finance before changing any column. Meera should also ask the app team not to send old orders again. In week 3, they sent most of the week 2 orders again along with the new ones. If we count them twice, app revenue will look INR 13.61 crore higher than it really is.
+- **Why Meera needs it:** Meera should ask the marketplace team to use the same column names every week. In weeks 4, 5 and 6, they changed disc_inr to promo_inr. Because of this, all three files were rejected and we could not use 22,134 rows. They should send these files again with the correct name, and tell finance before changing any column. Meera should also ask the app team not to send old orders again. They should send only the new orders each week. In week 3, they sent most of the week 2 orders again along with the new ones. If we count them twice, app revenue will look INR 13.61 crore higher than it really is.
 
 ## Sheet 3: Which channel leads?
 - **Chart type:** three bar charts side by side, one per measure, each with its own scale
