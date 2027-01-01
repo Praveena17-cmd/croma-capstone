@@ -5,7 +5,7 @@
 
 ## Chat logs
 
-I used a coding agent. I completed the main project by 31 December, 12:52, and my session up to then is in ai_logs/logs.md, with a summary in ai_logs/prompts.md. After that, I only made small final edits: I removed old test lines and improved some wording, with Claude's help. The code logic and results did not change.
+I used a coding agent. I completed the main project by 31 December, 12:52, and my session up to then is in ai_logs/logs.md, with a summary in ai_logs/prompts.md. After that, I only made small final edits: I removed old test lines and improved some wording, with Claude's help. The code logic and results did not change. I later added one more session to ai_logs/logs.md, where Claude helped me test the marketplace what-if that I added to DECISIONS.md.
 
 ## One catch
 
